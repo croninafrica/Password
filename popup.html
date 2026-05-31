@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Light Password Vault</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body class="popup-shell">
+    <header class="topbar">
+      <div>
+        <h1>密码库</h1>
+        <p id="currentSite" class="muted">正在读取当前网站</p>
+      </div>
+      <button id="openOptionsButton" class="icon-button" title="打开管理页" type="button">⚙</button>
+    </header>
+
+    <main>
+      <section id="setupView" class="panel hidden">
+        <h2>设置主密码</h2>
+        <p class="hint">主密码不会被保存。忘记后无法恢复本地密码库。</p>
+        <label>
+          主密码
+          <input id="setupPassword" type="password" autocomplete="new-password" minlength="8">
+        </label>
+        <label>
+          确认主密码
+          <input id="setupPasswordConfirm" type="password" autocomplete="new-password" minlength="8">
+        </label>
+        <button id="setupButton" class="primary-button" type="button">创建加密密码库</button>
+      </section>
+
+      <section id="unlockView" class="unlock-screen hidden">
+        <div class="unlock-ribbon" aria-hidden="true"></div>
+        <div class="unlock-center">
+          <h2 class="unlock-title">解锁 Light Vault</h2>
+          <p class="unlock-subtitle">输入主密码</p>
+          <label class="sr-only" for="unlockPassword">主密码</label>
+          <div id="unlockRail" class="unlock-rail">
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <span class="unlock-slot" data-unlock-slot aria-hidden="true"></span>
+            <input id="unlockPassword" class="unlock-password-input" type="password" autocomplete="current-password">
+          </div>
+          <button id="unlockButton" class="unlock-button" type="button">解锁</button>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <section class="panel">
+          <div class="section-title">
+            <h2>保存当前密码</h2>
+            <button id="readPageButton" class="secondary-button" type="button">从页面读取</button>
+          </div>
+          <label>
+            网站
+            <input id="entryOrigin" type="text" placeholder="https://example.com" autocomplete="off">
+          </label>
+          <label>
+            用户名
+            <input id="entryUsername" type="text" autocomplete="username">
+          </label>
+          <label>
+            密码
+            <input id="entryPassword" type="password" autocomplete="current-password">
+          </label>
+          <label class="inline-check">
+            <input id="showPasswordToggle" type="checkbox">
+            显示密码
+          </label>
+          <div class="button-row">
+            <button id="saveEntryButton" class="primary-button" type="button">保存</button>
+            <button id="cancelEditButton" class="secondary-button hidden" type="button">取消编辑</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>当前网站</h2>
+          <div id="siteEntries" class="entry-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <h2>基础管理</h2>
+            <button id="lockButton" class="secondary-button" type="button">锁定</button>
+          </div>
+          <input id="searchInput" class="search-input" type="search" placeholder="搜索网站或用户名" autocomplete="off">
+          <div id="allEntries" class="entry-list compact"></div>
+        </section>
+      </section>
+    </main>
+
+    <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+
+    <script type="module" src="src/popup.js"></script>
+  </body>
+</html>
